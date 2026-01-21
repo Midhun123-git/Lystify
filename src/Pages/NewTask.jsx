@@ -51,7 +51,10 @@ const NewTask = ({ tasks, setTasks }) => {
 
     return (
         <div className='flex flex-col lg:flex-row min-h-screen overflow-x-hidden'>
-            <SideBar tasks={tasks} selectedDate={selectedDate} setSelectedDate={setSelectedDate} />
+            <div>
+                <SideBar tasks={tasks} selectedDate={selectedDate} setSelectedDate={setSelectedDate} />
+            </div>
+            
             <div className='flex-1 flex flex-col'>
                 <div className='hidden lg:flex justify-end px-6 pt-6'>
                     <Header />
