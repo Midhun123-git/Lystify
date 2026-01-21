@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState} from 'react';
 import { useNavigate } from "react-router-dom";
 import SideBar from '../Components/SideBar';
 import RepeatSelecter from '../Components/RepeatSelecter';
 import Header from '../Components/Header';
 import { FaPlus, FaSmile } from "react-icons/fa";
 import { TiTick } from "react-icons/ti";
-import axios from "axios";
+
 
 const NewTask = ({ tasks, setTasks }) => {
     const navigate = useNavigate();
