@@ -15,44 +15,42 @@ const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleRegister = async () => {
-    if (!name || !email || !password) {
-      alert("All fields are required");
-      return;
-    }
-
-    try {
-      // Make registration request
-      const res = await axios.post(
-  `${import.meta.env.VITE_API_URL}/api/auth/register`,
-  {
-    name,
-    email,
-    password
-  },
-  {
-    headers: {
-      "Content-Type": "application/json"
-    }
+  if (!name || !email || !password) {
+    alert("All fields are required");
+    return;
   }
-);
 
+  try {
+    console.log("API URL ", import.meta.env.VITE_API_URL);
 
-      // Check if backend returned success (201)
-      if (res.status === 201 || res.status === 200) {
-        alert("Registered successfully");
-        navigate("/login"); // ✅ go to login page
-      } else {
-        alert("Registration failed, please try again");
+    const res = await axios.post(
+      `${import.meta.env.VITE_API_URL}/api/auth/register`,
+      {
+        name,
+        email,
+        password,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
       }
-    } catch (error) {
-      console.log("REGISTER ERROR 👉", error);
+    );
 
-      // Better error handling
-      alert(
-        error.response?.data?.message || error.message || "Registration failed"
-      );
+    if (res.status === 201 || res.status === 200) {
+      alert("Registered successfully");
+      navigate("/login");
+    } else {
+      alert("Registration failed, please try again");
     }
-  };
+  } catch (error) {
+    console.log("REGISTER ERROR 👉", error);
+    alert(
+      error.response?.data?.message || error.message || "Registration failed"
+    );
+  }
+};
+
 
   return (
     <div className="relative w-full min-h-screen overflow-x-hidden">
