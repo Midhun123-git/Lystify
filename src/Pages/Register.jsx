@@ -22,15 +22,20 @@ const Register = () => {
 
     try {
       // Make registration request
-      const res = await axios.post("http://localhost:5000/api/auth/register", {
-        name,
-        email,
-        password
-      }, {
-        headers: {
-          "Content-Type": "application/json"
-        }
-      });
+      const res = await axios.post(
+  `${import.meta.env.VITE_API_URL}/api/auth/register`,
+  {
+    name,
+    email,
+    password
+  },
+  {
+    headers: {
+      "Content-Type": "application/json"
+    }
+  }
+);
+
 
       // Check if backend returned success (201)
       if (res.status === 201 || res.status === 200) {
