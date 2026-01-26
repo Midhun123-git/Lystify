@@ -5,7 +5,7 @@ import { MdFacebook } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-
+import {Link}  from "react-router-dom"
 const Register = () => {
   const navigate = useNavigate();
 
@@ -21,10 +21,9 @@ const Register = () => {
   }
 
   try {
-    console.log("API URL ", import.meta.env.VITE_API_URL);
-
+    // Make registration request
     const res = await axios.post(
-      `${import.meta.env.VITE_API_URL}/api/auth/register`,
+      "http://localhost:5000/api/auth/register",
       {
         name,
         email,
@@ -37,19 +36,23 @@ const Register = () => {
       }
     );
 
+    // Check if backend returned success (201)
     if (res.status === 201 || res.status === 200) {
       alert("Registered successfully");
-      navigate("/login");
+      navigate("/login"); // ✅ go to login page
     } else {
       alert("Registration failed, please try again");
     }
   } catch (error) {
     console.log("REGISTER ERROR 👉", error);
+
+    // Better error handling
     alert(
       error.response?.data?.message || error.message || "Registration failed"
     );
   }
 };
+
 
 
   return (
@@ -128,6 +131,19 @@ const Register = () => {
                 Register
               </button>
             </div>
+            <div className='flex items-center justify-center gap-3'>
+                        <p className='text-center mt-5 text-[blue]'>
+              If You Already Registered   
+            </p>
+            <Link to="/login">
+            <button
+                className='w-[231px] h-[64px] shadow-md mt-5 rounded-[12px] flex items-center justify-center font-[500]'
+              >
+                Login
+              </button>
+              </Link>
+            </div>
+            
           </div>
         </div>
       </main>
