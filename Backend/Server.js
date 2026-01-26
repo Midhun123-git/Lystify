@@ -2,32 +2,37 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import "dotenv/config";
-import passport from "passport";              // ✅ ADD
-import "./config/passport.js";                // ✅ ADD
+import passport from "passport";
+import "./config/passport.js";
 import authRoutes from "./routes/auth.js";
 
 const app = express();
 
-// Middleware
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://YOUR-VERCEL-APP.vercel.app"
-  ],
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://lystify-org.vercel.app",
+    ],
+    credentials: true,
+  })
+);
 
 app.use(express.json());
-app.use(passport.initialize());               // ✅ ADD
+app.use(passport.initialize());
 
-// Routes
 app.use("/api/auth", authRoutes);
 
-// MongoDB connection
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch(err => console.log(err));
+let isConnected = false;
 
-// Server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const connectDB = async () => {
+  if (isConnected) return;
+
+  await mongoose.connect(process.env.MONGO_URI);
+  isConnected = true;
+  console.log("MongoDB Connected");
+};
+
+connectDB();
+
+export default app;
