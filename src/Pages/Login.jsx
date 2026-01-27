@@ -14,41 +14,68 @@ const Login = () => {
   const navigate = useNavigate();
 
   // ✅ Backend URL (SAFE)
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+ const API_URL = import.meta.env.VITE_API_URL || "https://lystify-backend.vercel.app";
 
   // ================= LOGIN =================
-  const handleLogin = async () => {
-    if (!email || !password) {
-      alert("Please enter email and password");
-      return;
-    }
+  // const handleLogin = async () => {
+  //   if (!email || !password) {
+  //     alert("Please enter email and password");
+  //     return;
+  //   }
 
-    try {
-      const res = await axios.post(
-        `${API_URL}/api/auth/login`,
-        {
-          email,
-          password,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-          withCredentials: true,
-        }
-      );
+  //   try {
+  //     const res = await axios.post(
+  //       `${API_URL}/api/auth/login`,
+  //       {
+  //         email,
+  //         password,
+  //       },
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //         withCredentials: true,
+  //       }
+  //     );
 
-      // ✅ Save login data
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+  //     // ✅ Save login data
+  //     localStorage.setItem("token", res.data.token);
+  //     localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      alert("Login Successful!");
-      navigate("/NewTask");
-    } catch (err) {
-      console.error("LOGIN ERROR 👉", err?.response || err);
-      alert(err.response?.data?.message || "Login failed");
-    }
-  };
+  //     alert("Login Successful!");
+  //     navigate("/NewTask");
+  //   } catch (err) {
+  //     console.error("LOGIN ERROR 👉", err?.response || err);
+  //     alert(err.response?.data?.message || "Login failed");
+  //   }
+  // };
+  
+
+// Login function without withCredentials (simpler)
+const handleLogin = async () => {
+  if (!email || !password) {
+    alert("Please enter email and password");
+    return;
+  }
+
+  try {
+    const res = await axios.post(
+      `${API_URL}/api/auth/login`,
+      { email, password },
+      { headers: { "Content-Type": "application/json" } } // removed withCredentials
+    );
+
+    localStorage.setItem("token", res.data.token);
+    localStorage.setItem("user", JSON.stringify(res.data.user));
+
+    alert("Login Successful!");
+    navigate("/NewTask");
+  } catch (err) {
+    console.error("LOGIN ERROR 👉", err?.response || err);
+    alert(err.response?.data?.message || "Login failed");
+  }
+};
+
 
   // ================= OAUTH =================
   const handleGoogleLogin = () => {
